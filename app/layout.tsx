@@ -38,6 +38,22 @@ export const metadata: Metadata = {
 export default function RootLayout({children}: {children: React.ReactNode}) {
   return (
     <html lang="en" className="scroll-smooth">
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: `
+          try {
+            if (typeof window !== 'undefined') {
+              let currentFetch = window.fetch;
+              try {
+                Object.defineProperty(window, 'fetch', {
+                  configurable: true,
+                  get() { return currentFetch; },
+                  set(v) { currentFetch = v; }
+                });
+              } catch (e) {}
+            }
+          } catch (e) {}
+        ` }} />
+      </head>
       <body className={`${hanken.variable} ${fraunces.variable} ${playfair.variable} ${inter.variable} antialiased bg-[#F9F9F7] text-[#1C1C1A]`} suppressHydrationWarning>
         {children}
       </body>
